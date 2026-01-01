@@ -3,7 +3,7 @@
 # ========
 
 CXX := g++
-CXXFLAGS := -std=c++17 -Wall -Wextra -02
+CXXFLAGS := -std=c++17 -Wall -Wextra -O2
 LDFLAgs :=
 
 SRC_DIR := source
@@ -18,13 +18,13 @@ OBJ		:= $(SRC:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/%.o)
 all:	$(BIN)
 
 $(BIN): $(OBJ)
-	$(CXX) $(CXXFLAGS)	%^ -o $@ $(LDFLAGS)
+	$(CXX) $(CXXFLAGS)	$^ -o $@ $(LDFLAGS)
 	@echo "Build Success!"
 
 # Compile source -> build with same folder structure
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 	@mkdir -p $(dir $@)
-	$(CXX) $(CXXFLAGS) -c< -o $@
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
 	rm -rf $(BUILD_DIR)
@@ -35,5 +35,5 @@ dist-clean:
 run: $(BIN)
 	./$(BIN)
 
-.PHONY all dist-clean clean run
+.PHONY: all dist-clean clean run
 
